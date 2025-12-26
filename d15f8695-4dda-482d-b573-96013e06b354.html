@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shalom Congo - Connect, Share, Inspire</title>
+    <meta name="description" content="Shalom Congo social platform for connecting communities with modern design and intuitive features">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        // Colors extracted from the logo
+                        'logo-blue': '#1e3a8a',
+                        'logo-green': '#10b981',
+                        'logo-yellow': '#f59e0b',
+                        'logo-orange': '#f97316',
+                        'logo-red': '#ef4444',
+                        'logo-light': '#f8fafc',
+                        'logo-dark': '#0f172a'
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif'],
+                        'heading': ['Montserrat', 'sans-serif']
+                    },
+                    backgroundImage: {
+                        'hero-pattern': "url('https://scontent.fbzv3-2.fna.fbcdn.net/v/t39.30808-6/473617306_911905264470754_7975944656645136150_n.jpg?stp=dst-jpg_s960x960_tt6&_nc_cat=105&ccb=1-7&_nc_sid=cc71e4&_nc_ohc=fiikDro30gUQ7kNvwHNzIIS&_nc_oc=AdmvHwkKyt1SSPTLvS8UzNqi-ByFdQemG2BWqZfzOGqet8W5EddUq_W2q0j-si-zriKqCx3goGj0qXk2Aykq-XSH&_nc_zt=23&_nc_ht=scontent.fbzv3-2.fna&_nc_gid=x-q5fUxP_Uumkx5OfazdQw&oh=00_Afna7Q3GVCmo9EcEr5X5UVp3Vl5Nh_ow3lQHhwMb6eNuUw&oe=69545ABA')"
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-image: url('https://scontent.fbzv3-2.fna.fbcdn.net/v/t39.30808-6/473617306_911905264470754_7975944656645136150_n.jpg?stp=dst-jpg_s960x960_tt6&_nc_cat=105&ccb=1-7&_nc_sid=cc71e4&_nc_ohc=fiikDro30gUQ7kNvwHNzIIS&_nc_oc=AdmvHwkKyt1SSPTLvS8UzNqi-ByFdQemG2BWqZfzOGqet8W5EddUq_W2q0j-si-zriKqCx3goGj0qXk2Aykq-XSH&_nc_zt=23&_nc_ht=scontent.fbzv3-2.fna&_nc_gid=x-q5fUxP_Uumkx5OfazdQw&oh=00_Afna7Q3GVCmo9EcEr5X5UVp3Vl5Nh_ow3lQHhwMb6eNuUw&oe=69545ABA');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #1e3a8a 0%, #10b981 50%, #f59e0b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        @media (min-width: 768px) {
+            .bottom-nav {
+                position: static;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen font-sans">
+    <!-- Header with Logo and Auth Button -->
+    <header class="glass-effect sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 rounded-full overflow-hidden border-2 border-white shadow-lg">
+                        <img 
+                            src="https://scontent.fbzv3-2.fna.fbcdn.net/v/t39.30808-6/496792505_2847216598815183_7422255395487050281_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=a5f93a&_nc_ohc=f4Tc6_sP0dwQ7kNvwF9bmrH&_nc_oc=AdmoRfsJAQgss4SMk0NdJBQ10eAvRE_pgPZhw5_X1EmqaPTpTFxvI_1id3YnbaHJD99TVyYYr9bMQgCSGHR2IGsk&_nc_zt=23&_nc_ht=scontent.fbzv3-2.fna&_nc_gid=ejSWND76mj7CKYGUDfkrZQ&oh=00_Afm6gJmVX8nrTeMOwHN9ETF9ITts_Oq9At17Fqo-1ExDFQ&oe=69544983" 
+                            alt="Shalom Congo Logo" 
+                            class="w-full h-full object-cover"
+                        >
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-heading font-bold text-white">Shalom Congo</h1>
+                        <p class="text-sm text-white/80">Connect • Share • Inspire</p>
+                    </div>
+                </div>
+
+                <!-- Auth Button -->
+                <div class="flex items-center space-x-4">
+                    <button id="auth-button" class="px-6 py-2 bg-gradient-to-r from-logo-blue to-logo-green text-white rounded-full font-semibold hover:shadow-lg transition-all duration-300 transform hover:scale-105">
+                        <i class="fas fa-user-plus mr-2"></i>
+                        <span id="auth-text">S'inscrire / Se connecter</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Hero Section -->
+        <section class="mb-12">
+            <div class="glass-effect rounded-2xl p-8 md:p-12 text-center">
+                <h2 class="text-4xl md:text-5xl font-heading font-bold mb-4 gradient-text">
+                    Bienvenue sur Shalom Congo
+                </h2>
+                <p class="text-xl text-white mb-8 max-w-3xl mx-auto">
+                    La plateforme sociale qui connecte les communautés, partage les idées et inspire l'action
+                </p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button class="px-6 py-3 bg-logo-blue text-white rounded-full font-semibold hover:bg-blue-700 transition">
+                        <i class="fas fa-newspaper mr-2"></i>Actualités
+                    </button>
+                    <button class="px-6 py-3 bg-logo-green text-white rounded-full font-semibold hover:bg-green-600 transition">
+                        <i class="fas fa-calendar-alt mr-2"></i>Événements
+                    </button>
+                    <button class="px-6 py-3 bg-logo-yellow text-white rounded-full font-semibold hover:bg-yellow-600 transition">
+                        <i class="fas fa-users mr-2"></i>Groupes
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Grid -->
+        <section class="mb-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Feature 1: Actualités -->
+                <div class="glass-effect rounded-xl p-6 hover:transform hover:scale-105 transition duration-300">
+                    <div class="w-16 h-16 bg-gradient-to-br from-logo-blue to-logo-green rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-newspaper text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold text-white mb-3">Actualités</h3>
+                    <p class="text-white/80 mb-4">
+                        Restez informé des dernières nouvelles et développements dans votre communauté
+                    </p>
+                    <button class="text-logo-yellow font-semibold hover:underline">
+                        Voir les actualités <i class="fas fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+
+                <!-- Feature 2: Publications -->
+                <div class="glass-effect rounded-xl p-6 hover:transform hover:scale-105 transition duration-300">
+                    <div class="w-16 h-16 bg-gradient-to-br from-logo-yellow to-logo-orange rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-edit text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold text-white mb-3">Publications</h3>
+                    <p class="text-white/80 mb-4">
+                        Partagez vos pensées, photos et expériences avec la communauté
+                    </p>
+                    <button class="text-logo-yellow font-semibold hover:underline">
+                        Créer une publication <i class="fas fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+
+                <!-- Feature 3: Galerie -->
+                <div class="glass-effect rounded-xl p-6 hover:transform hover:scale-105 transition duration-300">
+                    <div class="w-16 h-16 bg-gradient-to-br from-logo-green to-logo-blue rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-images text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold text-white mb-3">Galerie</h3>
+                    <p class="text-white/80 mb-4">
+                        Découvrez et partagez des photos et vidéos de la communauté
+                    </p>
+                    <button class="text-logo-yellow font-semibold hover:underline">
+                        Explorer la galerie <i class="fas fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+
+                <!-- Feature 4: Groupes -->
+                <div class="glass-effect rounded-xl p-6 hover:transform hover:scale-105 transition duration-300">
+                    <div class="w-16 h-16 bg-gradient-to-br from-logo-orange to-logo-red rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-users text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold text-white mb-3">Groupes</h3>
+                    <p class="text-white/80 mb-4">
+                        Rejoignez des groupes d'intérêt et connectez-vous avec des personnes partageant les mêmes idées
+                    </p>
+                    <button class="text-logo-yellow font-semibold hover:underline">
+                        Découvrir les groupes <i class="fas fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+
+                <!-- Feature 5: Événements -->
+                <div class="glass-effect rounded-xl p-6 hover:transform hover:scale-105 transition duration-300">
+                    <div class="w-16 h-16 bg-gradient-to-br from-logo-red to-logo-yellow rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-calendar-alt text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold text-white mb-3">Événements</h3>
+                    <p class="text-white/80 mb-4">
+                        Participez à des événements communautaires et créez des souvenirs
+                    </p>
+                    <button class="text-logo-yellow font-semibold hover:underline">
+                        Voir les événements <i class="fas fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+
+                <!-- Feature 6: Messagerie -->
+                <div class="glass-effect rounded-xl p-6 hover:transform hover:scale-105 transition duration-300">
+                    <div class="w-16 h-16 bg-gradient-to-br from-logo-blue to-logo-red rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-comments text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold text-white mb-3">Messagerie</h3>
+                    <p class="text-white/80 mb-4">
+                        Communiquez en privé avec vos amis et contacts
+                    </p>
+                    <button class="text-logo-yellow font-semibold hover:underline">
+                        Ouvrir la messagerie <i class="fas fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Activity -->
+        <section class="mb-12">
+            <div class="glass-effect rounded-2xl p-6">
+                <h2 class="text-2xl font-heading font-bold text-white mb-6">Activité Récente</h2>
+                <div class="space-y-4">
+                    <!-- Activity Item 1 -->
+                    <div class="flex items-center p-4 bg-white/10 rounded-lg">
+                        <div class="w-12 h-12 rounded-full overflow-hidden mr-4">
+                            <img 
+                                src="https://picsum.photos/200?random=10" 
+                                alt="User profile" 
+                                class="w-full h-full object-cover"
+                                loading="lazy"
+                            >
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-white font-medium">Marie K. a partagé une nouvelle photo</p>
+                            <p class="text-white/60 text-sm">Il y a 2 heures</p>
+                        </div>
+                        <button class="text-logo-yellow hover:text-yellow-400">
+                            <i class="fas fa-heart text-xl"></i>
+                        </button>
+                    </div>
+
+                    <!-- Activity Item 2 -->
+                    <div class="flex items-center p-4 bg-white/10 rounded-lg">
+                        <div class="w-12 h-12 rounded-full overflow-hidden mr-4">
+                            <img 
+                                src="https://picsum.photos/200?random=11" 
+                                alt="User profile" 
+                                class="w-full h-full object-cover"
+                                loading="lazy"
+                            >
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-white font-medium">Groupe "Tech Innovators" a publié un nouvel événement</p>
+                            <p class="text-white/60 text-sm">Il y a 5 heures</p>
+                        </div>
+                        <button class="text-logo-yellow hover:text-yellow-400">
+                            <i class="fas fa-calendar-plus text-xl"></i>
+                        </button>
+                    </div>
+
+                    <!-- Activity Item 3 -->
+                    <div class="flex items-center p-4 bg-white/10 rounded-lg">
+                        <div class="w-12 h-12 rounded-full overflow-hidden mr-4">
+                            <img 
+                                src="https://picsum.photos/200?random=12" 
+                                alt="User profile" 
+                                class="w-full h-full object-cover"
+                                loading="lazy"
+                            >
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-white font-medium">Jean P. a commenté votre publication</p>
+                            <p class="text-white/60 text-sm">Il y a 1 jour</p>
+                        </div>
+                        <button class="text-logo-yellow hover:text-yellow-400">
+                            <i class="fas fa-comment text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-nav glass-effect md:hidden">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-around items-center py-3">
+                <button class="flex flex-col items-center text-white hover:text-logo-yellow transition">
+                    <i class="fas fa-home text-xl mb-1"></i>
+                    <span class="text-xs">Home</span>
+                </button>
+                <button class="flex flex-col items-center text-white hover:text-logo-yellow transition">
+                    <i class="fas fa-edit text-xl mb-1"></i>
+                    <span class="text-xs">Publication</span>
+                </button>
+                <button class="flex flex-col items-center text-white hover:text-logo-yellow transition">
+                    <i class="fas fa-images text-xl mb-1"></i>
+                    <span class="text-xs">Galerie</span>
+                </button>
+                <button class="flex flex-col items-center text-white hover:text-logo-yellow transition">
+                    <i class="fas fa-users text-xl mb-1"></i>
+                    <span class="text-xs">Groupes</span>
+                </button>
+                <button class="flex flex-col items-center text-white hover:text-logo-yellow transition">
+                    <i class="fas fa-ellipsis-h text-xl mb-1"></i>
+                    <span class="text-xs">Autres</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Desktop Sidebar Navigation -->
+    <aside class="hidden md:block fixed left-0 top-1/2 transform -translate-y-1/2 z-40">
+        <div class="glass-effect rounded-r-2xl p-4">
+            <div class="flex flex-col space-y-6">
+                <button class="flex flex-col items-center text-white hover:text-logo-yellow transition p-3 rounded-lg hover:bg-white/10">
+                    <i class="fas fa-home text-2xl mb-2"></i>
+                    <span class="text-sm">Home</span>
+                </button>
+                <button class="flex flex-col items-center text-white hover:text-logo-yellow transition p-3 rounded-lg hover:bg-white/10">
+                    <i class="fas fa-edit text-2xl mb-2"></i>
+                    <span class="text-sm">Publication</span>
+                </button>
+                <button class="flex flex-col items-center text-white hover:text-logo-yellow transition p-3 rounded-lg hover:bg-white/10">
+                    <i class="fas fa-images text-2xl mb-2"></i>
+                    <span class="text-sm">Galerie</span>
+                </button>
+                <button class="flex flex-col items-center text-white hover:text-logo-yellow transition p-3 rounded-lg hover:bg-white/10">
+                    <i class="fas fa-users text-2xl mb-2"></i>
+                    <span class="text-sm">Groupes</span>
+                </button>
+                <button class="flex flex-col items-center text-white hover:text-logo-yellow transition p-3 rounded-lg hover:bg-white/10">
+                    <i class="fas fa-calendar-alt text-2xl mb-2"></i>
+                    <span class="text-sm">Événements</span>
+                </button>
+                <button class="flex flex-col items-center text-white hover:text-logo-yellow transition p-3 rounded-lg hover:bg-white/10">
+                    <i class="fas fa-comments text-2xl mb-2"></i>
+                    <span class="text-sm">Messagerie</span>
+                </button>
+                <button class="flex flex-col items-center text-white hover:text-logo-yellow transition p-3 rounded-lg hover:bg-white/10">
+                    <i class="fas fa-cog text-2xl mb-2"></i>
+                    <span class="text-sm">Paramètres</span>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Footer -->
+    <footer class="hidden md:block glass-effect mt-12">
+        <div class="container mx-auto px-4 py-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 rounded-full overflow-hidden">
+                            <img 
+                                src="https://scontent.fbzv3-2.fna.fbcdn.net/v/t39.30808-6/496792505_2847216598815183_7422255395487050281_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=a5f93a&_nc_ohc=f4Tc6_sP0dwQ7kNvwF9bmrH&_nc_oc=AdmoRfsJAQgss4SMk0NdJBQ10eAvRE_pgPZhw5_X1EmqaPTpTFxvI_1id3YnbaHJD99TVyYYr9bMQgCSGHR2IGsk&_nc_zt=23&_nc_ht=scontent.fbzv3-2.fna&_nc_gid=ejSWND76mj7CKYGUDfkrZQ&oh=00_Afm6gJmVX8nrTeMOwHN9ETF9ITts_Oq9At17Fqo-1ExDFQ&oe=69544983" 
+                                alt="Shalom Congo Logo" 
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+                        <h3 class="text-xl font-heading font-bold text-white">Shalom Congo</h3>
+                    </div>
+                    <p class="text-white/80">
+                        Connecter les communautés, inspirer l'action, créer un impact.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-heading font-bold text-white mb-4">Navigation</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-white/80 hover:text-logo-yellow transition">Accueil</a></li>
+                        <li><a href="#" class="text-white/80 hover:text-logo-yellow transition">Actualités</a></li>
+                        <li><a href="#" class="text-white/80 hover:text-logo-yellow transition">Publications</a></li>
+                        <li><a href="#" class="text-white/80 hover:text-logo-yellow transition">Galerie</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-heading font-bold text-white mb-4">Communauté</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-white/80 hover:text-logo-yellow transition">Groupes</a></li>
+                        <li><a href="#" class="text-white/80 hover:text-logo-yellow transition">Événements</a></li>
+                        <li><a href="#" class="text-white/80 hover:text-logo-yellow transition">Messagerie</a></li>
+                        <li><a href="#" class="text-white/80 hover:text-logo-yellow transition">Forum</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-heading font-bold text-white mb-4">Contact</h4>
+                    <div class="space-y-3">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-envelope text-logo-yellow"></i>
+                            <span class="text-white/80">mouvementshalom@gmaim.com</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-phone text-logo-yellow"></i>
+                            <span class="text-white/80">+242 06 843 6967</span>
+                        </div>
+                        <div class="flex space-x-4 mt-4">
+                            <a href="#" class="text-white hover:text-logo-yellow transition">
+                                <i class="fab fa-facebook text-xl"></i>
+                            </a>
+                            <a href="#" class="text-white hover:text-logo-yellow transition">
+                                <i class="fab fa-twitter text-xl"></i>
+                            </a>
+                            <a href="#" class="text-white hover:text-logo-yellow transition">
+                                <i class="fab fa-instagram text-xl"></i>
+                            </a>
+                            <a href="#" class="text-white hover:text-logo-yellow transition">
+                                <i class="fab fa-linkedin text-xl"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/20 mt-8 pt-8 text-center">
+                <p class="text-white/60">
+                    &copy; 2024 Shalom Congo. Tous droits réservés. | 
+                    <a href="#" class="hover:text-logo-yellow transition">Politique de confidentialité</a> | 
+                    <a href="#" class="hover:text-logo-yellow transition">Conditions d'utilisation</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Define data at the beginning
+        const userData = {
+            "isLoggedIn": false,
+            "username": "",
+            "email": ""
+        };
+        
+        const navigationItems = [
+            { "id": 1, "label": "Home", "icon": "fa-home", "color": "logo-yellow" },
+            { "id": 2, "label": "Publication", "icon": "fa-edit", "color": "logo-green" },
+            { "id": 3, "label": "Galerie", "icon": "fa-images", "color": "logo-blue" },
+            { "id": 4, "label": "Groupes", "icon": "fa-users", "color": "logo-orange" },
+            { "id": 5, "label": "Événements", "icon": "fa-calendar-alt", "color": "logo-red" },
+            { "id": 6, "label": "Messagerie", "icon": "fa-comments", "color": "logo-yellow" },
+            { "id": 7, "label": "Autres", "icon": "fa-ellipsis-h", "color": "logo-green" }
+        ];
+        
+        // Auth button functionality
+        document.getElementById('auth-button').addEventListener('click', function() {
+            if (!userData.isLoggedIn) {
+                // Show login modal
+                showAuthModal();
+            } else {
+                // Show user menu
+                showUserMenu();
+            }
+        });
+        
+        function showAuthModal() {
+            const modalHTML = `
+                <div class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+                    <div class="bg-white rounded-2xl p-8 max-w-md w-full">
+                        <div class="text-center mb-6">
+                            <div class="w-20 h-20 rounded-full overflow-hidden mx-auto mb-4 border-4 border-logo-blue">
+                                <img 
+                                    src="https://scontent.fbzv3-2.fna.fbcdn.net/v/t39.30808-6/496792505_2847216598815183_7422255395487050281_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=a5f93a&_nc_ohc=f4Tc6_sP0dwQ7kNvwF9bmrH&_nc_oc=AdmoRfsJAQgss4SMk0NdJBQ10eAvRE_pgPZhw5_X1EmqaPTpTFxvI_1id3YnbaHJD99TVyYYr9bMQgCSGHR2IGsk&_nc_zt=23&_nc_ht=scontent.fbzv3-2.fna&_nc_gid=ejSWND76mj7CKYGUDfkrZQ&oh=00_Afm6gJmVX8nrTeMOwHN9ETF9ITts_Oq9At17Fqo-1ExDFQ&oe=69544983" 
+                                    alt="Shalom Congo Logo" 
+                                    class="w-full h-full object-cover"
+                                >
+                            </div>
+                            <h3 class="text-2xl font-heading font-bold text-logo-dark">Connexion à Shalom Congo</h3>
+                        </div>
+                        
+                        <form id="login-form" class="space-y-4">
+                            <div>
+                                <label class="block text-logo-dark mb-2">Email</label>
+                                <input type="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-logo-blue" placeholder="votre@email.com" required>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-logo-dark mb-2">Mot de passe</label>
+                                <input type="password" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-logo-blue" placeholder="Votre mot de passe" required>
+                            </div>
+                            
+                            <div class="flex items-center justify-between">
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-2">
+                                    <span class="text-logo-dark">Se souvenir de moi</span>
+                                </label>
+                                <a href="#" class="text-logo-blue hover:underline">Mot de passe oublié?</a>
+                            </div>
+                            
+                            <button type="submit" class="w-full py-3 bg-gradient-to-r from-logo-blue to-logo-green text-white rounded-lg font-semibold hover:shadow-lg transition">
+                                Se connecter
+                            </button>
+                        </form>
+                        
+                        <div class="text-center mt-6">
+                            <p class="text-logo-dark">Pas encore de compte? 
+                                <button id="switch-to-register" class="text-logo-blue font-semibold hover:underline">S'inscrire</button>
+                            </p>
+                        </div>
+                        
+                        <button id="close-modal" class="absolute top-4 right-4 text-gray-500 hover:text-gray-700">
+                            <i class="fas fa-times text-2xl"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+            
+            // Add event listeners
+            document.getElementById('close-modal').addEventListener('click', function() {
+                document.querySelector('.fixed.inset-0').remove();
+            });
+            
+            document.getElementById('login-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                // Simulate login
+                userData.isLoggedIn = true;
+                userData.username = "Utilisateur";
+                userData.email = document.querySelector('input[type="email"]').value;
+                
+                // Update auth button
+                document.getElementById('auth-text').textContent = "Mon Profil";
+                document.querySelector('.fixed.inset-0').remove();
+                
+                // Show success message
+                showNotification("Connexion réussie! Bienvenue sur Shalom Congo.");
+            });
+            
+            document.getElementById('switch-to-register').addEventListener('click', function() {
+                // Switch to registration form
+                const modalContent = document.querySelector('.bg-white.rounded-2xl');
+                modalContent.innerHTML = `
+                    <div class="text-center mb-6">
+                        <div class="w-20 h-20 rounded-full overflow-hidden mx-auto mb-4 border-4 border-logo-green">
+                            <img 
+                                src="https://scontent.fbzv3-2.fna.fbcdn.net/v/t39.30808-6/496792505_2847216598815183_7422255395487050281_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=a5f93a&_nc_ohc=f4Tc6_sP0dwQ7kNvwF9bmrH&_nc_oc=AdmoRfsJAQgss4SMk0NdJBQ10eAvRE_pgPZhw5_X1EmqaPTpTFxvI_1id3YnbaHJD99TVyYYr9bMQgCSGHR2IGsk&_nc_zt=23&_nc_ht=scontent.fbzv3-2.fna&_nc_gid=ejSWND76mj7CKYGUDfkrZQ&oh=00_Afm6gJmVX8nrTeMOwHN9ETF9ITts_Oq9At17Fqo-1ExDFQ&oe=69544983" 
+                                alt="Shalom Congo Logo" 
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+                        <h3 class="text-2xl font-heading font-bold text-logo-dark">Créer un compte</h3>
+                    </div>
+                    
+                    <form id="register-form" class="space-y-4">
+                        <div>
+                            <label class="block text-logo-dark mb-2">Nom complet</label>
+                            <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-logo-green" placeholder="Votre nom complet" required>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-logo-dark mb-2">Email</label>
+                            <input type="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-logo-green" placeholder="votre@email.com" required>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-logo-dark mb-2">Mot de passe</label>
+                            <input type="password" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-logo-green" placeholder="Créez un mot de passe" required>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-logo-dark mb-2">Confirmer le mot de passe</label>
+                            <input type="password" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-logo-green" placeholder="Confirmez votre mot de passe" required>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <input type="checkbox" id="terms" class="mr-2" required>
+                            <label for="terms" class="text-logo-dark">
+                                J'accepte les <a href="#" class="text-logo-green hover:underline">conditions d'utilisation</a>
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="w-full py-3 bg-gradient-to-r from-logo-green to-logo-blue text-white rounded-lg font-semibold hover:shadow-lg transition">
+                            S'inscrire
+                        </button>
+                    </form>
+                    
+                    <div class="text-center mt-6">
+                        <p class="text-logo-dark">Déjà un compte? 
+                            <button id="switch-to-login" class="text-logo-green font-semibold hover:underline">Se connecter</button>
+                        </p>
+                    </div>
+                    
+                    <button id="close-modal" class="absolute top-4 right-4 text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times text-2xl"></i>
+                    </button>
+                `;
+                
+                // Add event listeners for registration
+                document.getElementById('close-modal').addEventListener('click', function() {
+                    document.querySelector('.fixed.inset-0').remove();
+                });
+                
+                document.getElementById('register-form').addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    // Simulate registration
+                    userData.isLoggedIn = true;
+                    userData.username = document.querySelector('input[type="text"]').value;
+                    userData.email = document.querySelector('input[type="email"]').value;
+                    
+                    // Update auth button
+                    document.getElementById('auth-text').textContent = "Mon Profil";
+                    document.querySelector('.fixed.inset-0').remove();
+                    
+                    // Show success message
+                    showNotification("Inscription réussie! Bienvenue sur Shalom Congo.");
+                });
+                
+                document.getElementById('switch-to-login').addEventListener('click', function() {
+                    // Switch back to login form
+                    showAuthModal();
+                    document.querySelector('.fixed.inset-0').remove();
+                });
+            });
+        }
+        
+        function showUserMenu() {
+            const menuHTML = `
+                <div class="fixed inset-0 z-50" id="user-menu-overlay">
+                    <div class="absolute top-16 right-4 bg-white rounded-xl shadow-2xl w-64 p-4">
+                        <div class="flex items-center space-x-3 mb-4 pb-4 border-b">
+                            <div class="w-12 h-12 rounded-full overflow-hidden">
+                                <img 
+                                    src="https://picsum.photos/200?random=13" 
+                                    alt="User profile" 
+                                    class="w-full h-full object-cover"
+                                >
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-logo-dark">${userData.username}</h4>
+                                <p class="text-sm text-gray-600">${userData.email}</p>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-2">
+                            <a href="#" class="flex items-center space-x-3 p-2 hover:bg-gray-100 rounded-lg">
+                                <i class="fas fa-user text-logo-blue"></i>
+                                <span>Mon Profil</span>
+                            </a>
+                            <a href="#" class="flex items-center space-x-3 p-2 hover:bg-gray-100 rounded-lg">
+                                <i class="fas fa-cog text-logo-green"></i>
+                                <span>Paramètres</span>
+                            </a>
+                            <a href="#" class="flex items-center space-x-3 p-2 hover:bg-gray-100 rounded-lg">
+                                <i class="fas fa-question-circle text-logo-yellow"></i>
+                                <span>Aide</span>
+                            </a>
+                            <button id="logout-btn" class="flex items-center space-x-3 p-2 hover:bg-gray-100 rounded-lg w-full text-left">
+                                <i class="fas fa-sign-out-alt text-logo-red"></i>
+                                <span>Déconnexion</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.insertAdjacentHTML('beforeend', menuHTML);
+            
+            // Add event listeners
+            document.getElementById('logout-btn').addEventListener('click', function() {
+                userData.isLoggedIn = false;
+                userData.username = "";
+                userData.email = "";
+                
+                // Update auth button
+                document.getElementById('auth-text').textContent = "S'inscrire / Se connecter";
+                
+                // Remove menu
+                document.getElementById('user-menu-overlay').remove();
+                
+                // Show notification
+                showNotification("Vous avez été déconnecté avec succès.");
+            });
+            
+            document.getElementById('user-menu-overlay').addEventListener('click', function(e) {
+                if (e.target.id === 'user-menu-overlay') {
+                    document.getElementById('user-menu-overlay').remove();
+                }
+            });
+        }
+        
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-4 right-4 bg-gradient-to-r from-logo-green to-logo-blue text-white px-6 py-3 rounded-lg shadow-lg z-50 transform transition-transform duration-300 translate-x-0';
+            notification.innerHTML = `
+                <div class="flex items-center">
+                    <i class="fas fa-check-circle mr-3 text-xl"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Remove notification after 3 seconds
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    notification.remove();
+                }, 300);
+            }, 3000);
+        }
+        
+        // Navigation functionality
+        document.querySelectorAll('.bottom-nav button, aside button').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                const label = this.querySelector('span').textContent;
+                showNotification(`Navigation vers: ${label}`);
+                
+                // Highlight active button
+                document.querySelectorAll('.bottom-nav button, aside button').forEach(btn => {
+                    btn.classList.remove('text-logo-yellow');
+                    btn.classList.add('text-white');
+                });
+                
+                this.classList.remove('text-white');
+                this.classList.add('text-logo-yellow');
+            });
+        });
+        
+        // Feature buttons functionality
+        document.querySelectorAll('main button').forEach(button => {
+            if (button.textContent.includes('Voir') || button.textContent.includes('Créer') || 
+                button.textContent.includes('Explorer') || button.textContent.includes('Découvrir') ||
+                button.textContent.includes('Ouvrir')) {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const action = this.textContent.trim();
+                    showNotification(`Action: ${action}`);
+                });
+            }
+        });
+        
+        // Initialize with some sample data
+        window.addEventListener('DOMContentLoaded', function() {
+            // Add loading animation to images
+            document.querySelectorAll('img').forEach(img => {
+                img.addEventListener('load', function() {
+                    this.classList.add('opacity-100');
+                    this.classList.remove('opacity-0');
+                });
+                
+                if (img.complete) {
+                    img.classList.add('opacity-100');
+                    img.classList.remove('opacity-0');
+                } else {
+                    img.classList.add('opacity-0');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
